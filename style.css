@@ -692,9 +692,9 @@ html.js .stage:not(.is-lit) { opacity: 0.2; }
 
 @keyframes motto-float {
   0%   { opacity: 0; transform: translateY(18px); }
-  12%  { opacity: 0.10; }
-  28%  { opacity: 0.10; transform: translateY(0); }
-  40%  { opacity: 0; transform: translateY(-18px); }
+  12%  { opacity: 0.20; }
+  30%  { opacity: 0.20; transform: translateY(0); }
+  42%  { opacity: 0; transform: translateY(-18px); }
   100% { opacity: 0; transform: translateY(-18px); }
 }
 
