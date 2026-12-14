@@ -470,6 +470,50 @@ html.js .stage:not(.is-lit) { opacity: 0.2; }
   color: var(--muted);
 }
 
+.sub-head {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin: 2.5rem 0 0.75rem;
+}
+
+.album-strip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+.album-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.album-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.album-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--bone);
+}
+.album-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
 /* ---------- STUDY ---------- */
 #study { padding-block: clamp(7rem, 20vh, 14rem); }
 #study .wrap {
