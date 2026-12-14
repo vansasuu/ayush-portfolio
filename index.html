@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#07130c" />
+  <meta name="description" content="Ayush Wange — software &amp; AI engineer in Sheffield. I build things that hold up under pressure." />
+  <title>Ayush Wange — Software &amp; AI Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307130c'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9ff5a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HERO -->
+  <header id="hero" aria-labelledby="hero-statement">
+    <div class="wrap">
+      <h1 id="hero-statement">I build things that hold up under pressure.</h1>
+      <p class="mono-line">AYUSH WANGE · SOFTWARE &amp; AI ENGINEER · SHEFFIELD</p>
+      <ul class="hero-links" aria-label="Profiles">
+        <li><a href="https://github.com/vansasuu" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ayush-wange-54b882252/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://leetcode.com/u/72puDL8WiH/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
+        <li><a href="https://drive.google.com/file/d/1VHuDZXhS0TfERYXkqLus1t1StFBFVgIT/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
+      </ul>
+    </div>
+    <p class="scroll-cue" aria-hidden="true">scroll ↓</p>
+    <p class="season-range" aria-hidden="true">01 — 05</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 01 · BUILD -->
+    <section id="build" data-season="01" aria-labelledby="build-h">
+      <div class="wrap build-grid">
+        <p class="scene-label">01</p>
+        <h2 id="build-h">Build</h2>
+        <p class="lede">I like building backend systems that are tested, containerised and observable — and using knowledge graphs to keep LLM output reliable.</p>
+
+        <div class="setpiece">
+          <h3>SchemaAdvisor — natural language to PostgreSQL</h3>
+          <p class="sub">Turns natural-language requirements into a validated PostgreSQL schema.</p>
+          <svg class="pipeline" viewBox="0 0 480 1360" aria-hidden="true" focusable="false" role="presentation">
+            <line class="flow-rail" x1="120" y1="120" x2="120" y2="1280" />
+            <g class="io io-in">
+              <circle class="io-ring" cx="120" cy="60" r="7" />
+              <text class="io-label" x="150" y="64">natural language</text>
+            </g>
+            <g class="stage" data-stage="1">
+              <circle class="stage-ring" cx="120" cy="200" r="36" />
+              <text class="stage-num" x="120" y="206" text-anchor="middle">01</text>
+              <text class="stage-label" x="188" y="206">parse requirement</text>
+            </g>
+            <g class="stage" data-stage="2">
+              <circle class="stage-ring" cx="120" cy="350" r="36" />
+              <text class="stage-num" x="120" y="356" text-anchor="middle">02</text>
+              <text class="stage-label" x="188" y="356">map to taxonomy</text>
+            </g>
+            <g class="stage" data-stage="3">
+              <circle class="stage-ring" cx="120" cy="500" r="36" />
+              <text class="stage-num" x="120" y="506" text-anchor="middle">03</text>
+              <text class="stage-label" x="188" y="506">order tables</text>
+            </g>
+            <g class="stage" data-stage="4">
+              <circle class="stage-ring" cx="120" cy="650" r="36" />
+              <text class="stage-num" x="120" y="656" text-anchor="middle">04</text>
+              <text class="stage-label" x="188" y="656">break cycles</text>
+            </g>
+            <g class="stage" data-stage="5">
+              <circle class="stage-ring" cx="120" cy="800" r="36" />
+              <text class="stage-num" x="120" y="806" text-anchor="middle">05</text>
+              <text class="stage-label" x="188" y="806">GraphRAG retrieve</text>
+            </g>
+            <g class="stage" data-stage="6">
+              <circle class="stage-ring" cx="120" cy="950" r="36" />
+              <text class="stage-num" x="120" y="956" text-anchor="middle">06</text>
+              <text class="stage-label" x="188" y="956">constrain LLM</text>
+            </g>
+            <g class="stage" data-stage="7">
+              <circle class="stage-ring" cx="120" cy="1100" r="36" />
+              <text class="stage-num" x="120" y="1106" text-anchor="middle">07</text>
+              <text class="stage-label" x="188" y="1106">validate live</text>
+            </g>
+            <g class="stage" data-stage="8">
+              <circle class="stage-ring" cx="120" cy="1250" r="36" />
+              <text class="stage-num" x="120" y="1256" text-anchor="middle">08</text>
+              <text class="stage-label" x="188" y="1256">emit schema</text>
+            </g>
+            <g class="io io-out">
+              <circle class="io-ring" cx="120" cy="1280" r="7" />
+              <text class="io-label" x="150" y="1284">validated PostgreSQL</text>
+              <text class="io-metric" x="150" y="1310">173 ms</text>
+            </g>
+          </svg>
+          <ol class="stage-list sr-only">
+            <li>parse requirement</li>
+            <li>map to taxonomy</li>
+            <li>order tables</li>
+            <li>break cycles</li>
+            <li>GraphRAG retrieve</li>
+            <li>constrain LLM</li>
+            <li>validate live</li>
+            <li>emit schema</li>
+          </ol>
+        </div>
+
+        <div class="reports">
+          <article class="report" data-reveal>
+            <span class="report-num">01</span>
+            <div class="report-main">
+              <h3>GearSync</h3>
+              <p class="tag">Next.js · Discord ecosystem</p>
+            </div>
+            <div class="metric">
+              <strong>LIVE</strong>
+              <span>deployed ↗</span>
+            </div>
+            <p class="desc">Full-stack platform + Discord bot ecosystem for gamers to track, showcase and compare their setups and peripherals.</p>
+            <ul class="report-links">
+              <li><a href="https://gear-sync-eight.vercel.app" target="_blank" rel="noopener noreferrer">Live ↗</a></li>
+              <li><a href="https://github.com/vansasuu/GearSync" target="_blank" rel="noopener noreferrer">Repo ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="report" data-reveal>
+            <span class="report-num">02</span>
+            <div class="report-main">
+              <h3>SchemaAdvisor</h3>
+              <p class="tag">Neo4j graph · Claude · zCon Solutions</p>
+            </div>
+            <div class="metric">
+              <strong>173ms</strong>
+              <span>schema validation · live PostgreSQL</span>
+              <span class="metric-secondary">65 tests · 12 modules</span>
+            </div>
+            <p class="desc">An 8-stage pipeline that constrains LLM output with a knowledge graph to cut hallucinated tables, columns and invalid SQL.</p>
+          </article>
+
+          <article class="report" data-reveal>
+            <span class="report-num">03</span>
+            <div class="report-main">
+              <h3>Kubernetes anomaly detection</h3>
+              <p class="tag">co-author · Dec 2025</p>
+            </div>
+            <div class="metric">
+              <strong>0.90</strong>
+              <span>ROC-AUC</span>
+              <span class="metric-secondary">99% recall on DoS &amp; brute-force</span>
+            </div>
+            <p class="desc">Autoencoder-based framework securing Kubernetes clusters against novel multi-cloud attacks.</p>
+            <p class="paper">Unsupervised ML-based Anomaly Detection for Containerised Multi-Cloud Environments</p>
+          </article>
+        </div>
+
+        <figure class="photo-slot" data-reveal>
+          <img class="photo" src="src/photo.jpg" alt="Ayush Wange" width="960" height="1280">
+          <figcaption>Ayush Wange</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 · WANDER -->
+    <section id="wander" data-season="02" aria-labelledby="wander-h">
+      <div class="wrap">
+        <p class="scene-label">02</p>
+        <h2 id="wander-h">Wander</h2>
+        <p class="lede">Places, one line each.</p>
+        <ul class="wander-strip" tabindex="0" aria-label="Places">
+          <li class="wander-item" data-reveal>
+            <span class="wander-num">01</span>
+            <strong class="wander-name">Andaman &amp; Nicobar</strong>
+          </li>
+          <li class="wander-item" data-reveal>
+            <span class="wander-num">02</span>
+            <strong class="wander-name">Manchester</strong>
+          </li>
+          <li class="wander-item" data-reveal>
+            <span class="wander-num">03</span>
+            <strong class="wander-name">Bali</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 · STUDY -->
+    <section id="study" data-season="03" aria-labelledby="study-h">
+      <div class="wrap">
+        <p class="scene-label">03</p>
+        <h2 id="study-h">Study</h2>
+        <p class="study-line">You have a right to your actions, but never to their fruits. Don't act for the reward, and don't let attachment to results keep you from acting. 2.47</p>
+      </div>
+    </section>
+
+    <!-- 04 · COMPETE -->
+    <section id="compete" data-season="04" aria-labelledby="compete-h">
+      <div class="wrap">
+        <p class="scene-label">04</p>
+        <h2 id="compete-h">Compete</h2>
+        <ul class="stats">
+          <li class="stat" data-reveal><strong>45+</strong><span>players led</span></li>
+          <li class="stat" data-reveal><strong>TOP 3</strong><span>India · CS:GO</span></li>
+          <li class="stat" data-reveal><strong>2024–25</strong><span>captaincy · Manipal University Jaipur</span></li>
+        </ul>
+        <p class="lede">The habit is improvement under pressure — from captaining 45+ players to a top-3 finish in India.</p>
+      </div>
+    </section>
+
+    <!-- 05 · NEXT -->
+    <section id="next" data-season="05" aria-labelledby="next-h">
+      <div class="wrap">
+        <p class="scene-label">05</p>
+        <h2 id="next-h">Next</h2>
+        <p class="lede">Looking for graduate software / AI engineering roles in the UK.</p>
+        <ul class="contact-links" aria-label="Contact" data-reveal>
+          <li><a href="mailto:Ayushwange11@gmail.com">Ayushwange11@gmail.com</a></li>
+          <li><a href="https://drive.google.com/file/d/1VHuDZXhS0TfERYXkqLus1t1StFBFVgIT/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
+          <li><a href="https://github.com/vansasuu" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://leetcode.com/u/72puDL8WiH/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    <div class="wrap">
+      <p>Based in Sheffield · 2026</p>
+    </div>
+  </footer>
+
+  <!-- fixed texture + margin ticker (decorative, aria-hidden) -->
+  <div class="pitch-lines" aria-hidden="true">
+    <span class="pl-half"></span>
+    <span class="pl-circle"></span>
+    <span class="pl-box pl-box--l"></span>
+    <span class="pl-box pl-box--r"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="season-indicator" aria-hidden="true">
+    <span class="season-current">01</span><span class="season-total">/05</span>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

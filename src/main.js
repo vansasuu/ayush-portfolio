@@ -1,0 +1,203 @@
+// Ayush Wange — "Five Seasons" (v2) · motion layer.
+// Scroll reveal, season ticker, pitch-line drift, set-piece stage lighting.
+// Vanilla ES module: no imports, no libraries, no globals, defensive
+// (missing nodes → no-op). Motion is gated behind prefers-reduced-motion.
+
+const doc = document;
+const root = doc.documentElement;
+
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+const reduceMotion = window.matchMedia ? window.matchMedia(REDUCED_MOTION) : null;
+const reduceMotionMatches = () => !!(reduceMotion && reduceMotion.matches);
+
+// ---- shared helpers ------------------------------------------------------
+
+function revealAll() {
+  for (const el of doc.querySelectorAll('[data-reveal]')) el.classList.add('is-revealed');
+}
+
+function lightAll() {
+  for (const el of doc.querySelectorAll('.stage[data-stage]')) el.classList.add('is-lit');
+}
+
+// ---- Motion 1: scroll reveal ---------------------------------------------
+
+let revealReady = false;
+
+function initReveal() {
+  if (revealReady) return;
+  const els = doc.querySelectorAll('[data-reveal]');
+  if (!els.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    revealAll(); // never hide content when the observer is unavailable
+    revealReady = true;
+    return;
+  }
+
+  // 60ms stagger between siblings sharing a parent, capped at 300ms.
+  for (const el of els) {
+    let index = 0;
+    for (let s = el.previousElementSibling; s; s = s.previousElementSibling) {
+      if (s.matches('[data-reveal]')) index += 1;
+    }
+    const delay = Math.min(index * 60, 300);
+    if (delay > 0) el.style.transitionDelay = delay + 'ms';
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+  );
+
+  for (const el of els) observer.observe(el);
+  revealReady = true;
+}
+
+// ---- Motion 2: season ticker ---------------------------------------------
+
+let seasonReady = false;
+
+function initSeasonTicker() {
+  if (seasonReady) return;
+  const current = doc.querySelector('.season-indicator .season-current');
+  const scenes = doc.querySelectorAll('[data-season]');
+  if (!current || !scenes.length || !('IntersectionObserver' in window)) return;
+
+  // A narrow band around the viewport centre marks the "current" scene.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const season = entry.target.getAttribute('data-season');
+        if (season) current.textContent = season;
+      }
+    },
+    { threshold: 0, rootMargin: '-45% 0px -45% 0px' },
+  );
+
+  for (const scene of scenes) observer.observe(scene);
+
+  // Above the first scene no section is in the centre band, so reset to the opening number.
+  const first = scenes[0].getAttribute('data-season') || '01';
+  addEventListener('scroll', () => { if (scrollY < 40) current.textContent = first; }, { passive: true });
+
+  seasonReady = true;
+}
+
+// ---- Motion 4: pitch-line drift ------------------------------------------
+
+let driftHandler = null;
+
+function startDrift() {
+  if (driftHandler) return;
+  const driftEl = doc.querySelector('.pitch-lines');
+  if (!driftEl || !('requestAnimationFrame' in window)) return;
+
+  let ticking = false;
+  let lastY = -1;
+
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+    if (y === lastY) return;
+    lastY = y;
+    driftEl.style.transform = 'translateY(' + y * -0.08 + 'px)';
+  };
+
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
+
+  driftHandler = onScroll;
+  window.addEventListener('scroll', onScroll, { passive: true });
+  update();
+}
+
+function stopDrift() {
+  if (driftHandler) {
+    window.removeEventListener('scroll', driftHandler);
+    driftHandler = null;
+  }
+  const driftEl = doc.querySelector('.pitch-lines');
+  if (driftEl) driftEl.style.transform = '';
+}
+
+function initPitchDrift() {
+  startDrift();
+}
+
+// ---- Motion 5: set-piece stage lighting -----------------------------------
+
+let pipelineReady = false;
+
+function initPipeline() {
+  if (pipelineReady) return;
+  const stages = doc.querySelectorAll('.stage[data-stage]');
+  if (!stages.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    lightAll();
+    pipelineReady = true;
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-lit');
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.5, rootMargin: '0px 0px -10% 0px' },
+  );
+
+  for (const stage of stages) {
+    const n = parseInt(stage.getAttribute('data-stage'), 10);
+    if (Number.isFinite(n)) stage.style.transitionDelay = n * 40 + 'ms';
+    observer.observe(stage);
+  }
+  pipelineReady = true;
+}
+
+// ---- reduced-motion gate ---------------------------------------------------
+
+function applyMotionPreference() {
+  if (reduceMotionMatches()) {
+    // Static, fully legible state: reveal + light everything immediately,
+    // freeze the season counter, and stop the drift.
+    revealAll();
+    lightAll();
+    stopDrift();
+  } else {
+    initReveal();
+    initSeasonTicker();
+    initPipeline();
+    startDrift();
+  }
+}
+
+function initReducedMotion() {
+  applyMotionPreference();
+  if (reduceMotion && typeof reduceMotion.addEventListener === 'function') {
+    reduceMotion.addEventListener('change', applyMotionPreference);
+  } else if (reduceMotion && typeof reduceMotion.addListener === 'function') {
+    reduceMotion.addListener(applyMotionPreference);
+  }
+}
+
+// ---- boot ------------------------------------------------------------------
+
+root.classList.add('js'); // reveal hiding / stage dimming are scoped behind html.js
+initReducedMotion();
+
+export { initReveal, initSeasonTicker, initPitchDrift, initPipeline };
