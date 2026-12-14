@@ -135,69 +135,6 @@ function initPitchDrift() {
   startDrift();
 }
 
-// ---- Motion 5: SchemaAdvisor pipeline (hover reveals + ▶ run sequence) ------
-
-let pipelineReady = false;
-
-function countUp(el, target) {
-  if (reduceMotionMatches()) {
-    el.textContent = target + ' ms';
-    return;
-  }
-  const t0 = performance.now();
-  const dur = 650;
-  const step = (now) => {
-    const p = Math.min(1, (now - t0) / dur);
-    el.textContent = Math.round(target * p) + ' ms';
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-function initPipeline() {
-  if (pipelineReady) return;
-  const stages = doc.querySelectorAll('.pipe-stage');
-  const metric = doc.querySelector('.pipe-metric');
-  if (!stages.length) return;
-  pipelineReady = true;
-
-  const run = () => {
-    if (reduceMotionMatches()) {
-      lightAll();
-      if (metric) metric.textContent = '173 ms';
-      return;
-    }
-    stages.forEach((s) => s.classList.remove('is-lit'));
-    stages.forEach((s, i) => {
-      setTimeout(() => s.classList.add('is-lit'), 110 * i);
-    });
-    if (metric) {
-      setTimeout(() => countUp(metric, 173), stages.length * 110);
-    }
-  };
-
-  const btn = doc.querySelector('.run-btn');
-  if (btn) btn.addEventListener('click', run);
-
-  // one-time preview when the set-piece scrolls into view
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          run();
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    const setpiece = doc.querySelector('.setpiece');
-    if (setpiece) obs.observe(setpiece);
-  } else {
-    run();
-  }
-}
-
 // ---- reduced-motion gate ---------------------------------------------------
 
 function applyMotionPreference() {
@@ -210,7 +147,6 @@ function applyMotionPreference() {
   } else {
     initReveal();
     initSeasonTicker();
-    initPipeline();
     startDrift();
   }
 }
@@ -287,4 +223,4 @@ initClock();
 initCursor();
 initHeroTyping();
 
-export { initReveal, initSeasonTicker, initPitchDrift, initPipeline };
+export { initReveal, initSeasonTicker, initPitchDrift };

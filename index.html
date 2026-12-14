@@ -44,56 +44,21 @@
         <p class="lede">I like building backend systems that are tested and containerised, and using knowledge graphs to keep LLM output reliable.</p>
 
         <div class="setpiece">
-          <div class="setpiece-head">
-            <h3>SchemaAdvisor — natural language to PostgreSQL</h3>
-            <p class="sub">Turns natural-language requirements into a validated PostgreSQL schema.</p>
-            <button class="run-btn" type="button" aria-controls="pipeline" aria-label="Run the SchemaAdvisor pipeline">▶ run</button>
-          </div>
+          <h3>SchemaAdvisor — natural language to PostgreSQL</h3>
+          <p class="sub">Turns natural-language requirements into a validated PostgreSQL schema — no hallucinated tables, columns or invalid SQL.</p>
 
-          <ol class="pipeline" id="pipeline">
-            <li class="pipe-stage">
-              <span class="pipe-num">01</span>
-              <span class="pipe-label">parse requirement</span>
-              <span class="pipe-desc">Split the natural-language ask into entities and fields.</span>
-            </li>
-            <li class="pipe-stage">
-              <span class="pipe-num">02</span>
-              <span class="pipe-label">map to taxonomy</span>
-              <span class="pipe-desc">Ground every table and column in the Neo4j knowledge graph.</span>
-            </li>
-            <li class="pipe-stage">
-              <span class="pipe-num">03</span>
-              <span class="pipe-label">order tables</span>
-              <span class="pipe-desc">Kahn's topological sort orders tables by dependency.</span>
-            </li>
-            <li class="pipe-stage">
-              <span class="pipe-num">04</span>
-              <span class="pipe-label">break cycles</span>
-              <span class="pipe-desc">DFS breaks circular foreign keys.</span>
-            </li>
-            <li class="pipe-stage">
-              <span class="pipe-num">05</span>
-              <span class="pipe-label">GraphRAG retrieve</span>
-              <span class="pipe-desc">Hybrid retrieval — TF-IDF cosine + semantic fallback.</span>
-            </li>
-            <li class="pipe-stage">
-              <span class="pipe-num">06</span>
-              <span class="pipe-label">constrain LLM</span>
-              <span class="pipe-desc">The graph keeps Claude's output on the taxonomy.</span>
-            </li>
-            <li class="pipe-stage">
-              <span class="pipe-num">07</span>
-              <span class="pipe-label">validate live</span>
-              <span class="pipe-desc">Every schema checked against live PostgreSQL.</span>
-            </li>
-            <li class="pipe-stage">
-              <span class="pipe-num">08</span>
-              <span class="pipe-label">emit schema</span>
-              <span class="pipe-desc">Validated DDL, ready to run.</span>
-            </li>
+          <ol class="pipeline">
+            <li class="pipe-stage"><span class="pipe-num">01</span><span class="pipe-label">parse requirement</span></li>
+            <li class="pipe-stage"><span class="pipe-num">02</span><span class="pipe-label">map to taxonomy</span></li>
+            <li class="pipe-stage"><span class="pipe-num">03</span><span class="pipe-label">order tables</span></li>
+            <li class="pipe-stage"><span class="pipe-num">04</span><span class="pipe-label">break cycles</span></li>
+            <li class="pipe-stage"><span class="pipe-num">05</span><span class="pipe-label">GraphRAG retrieve</span></li>
+            <li class="pipe-stage"><span class="pipe-num">06</span><span class="pipe-label">constrain LLM</span></li>
+            <li class="pipe-stage"><span class="pipe-num">07</span><span class="pipe-label">validate live</span></li>
+            <li class="pipe-stage"><span class="pipe-num">08</span><span class="pipe-label">emit schema</span></li>
           </ol>
 
-          <p class="pipe-result" aria-live="polite">
+          <p class="pipe-result">
             <span class="pipe-metric">173 ms</span> — validated on live PostgreSQL
           </p>
         </div>
@@ -149,11 +114,11 @@
         <div class="more-work" data-reveal>
           <h3>More work</h3>
           <ul class="work-list">
-            <li><a href="https://github.com/vansasuu/Show-tracker" target="_blank" rel="noopener noreferrer"><strong>Show-tracker</strong><span>TV-show tracker · TMDB</span></a></li>
-            <li><a href="https://github.com/vansasuu/UK-Job-Tracker" target="_blank" rel="noopener noreferrer"><strong>UK-Job-Tracker</strong><span>job search + application dashboard</span></a></li>
-            <li><a href="https://github.com/vansasuu/University-course-Tracker" target="_blank" rel="noopener noreferrer"><strong>University-course-Tracker</strong><span>coursework, deadlines &amp; grades</span></a></li>
-            <li><a href="https://github.com/vansasuu/Hand-Gesture-Volume-Control" target="_blank" rel="noopener noreferrer"><strong>Hand-Gesture-Volume-Control</strong><span>OpenCV + MediaPipe</span></a></li>
-            <li><a href="https://github.com/vansasuu/neetcode-submissions" target="_blank" rel="noopener noreferrer"><strong>neetcode-submissions</strong><span>daily practice · C++ &amp; Python</span></a></li>
+            <li><a href="https://github.com/vansasuu/Show-tracker" target="_blank" rel="noopener noreferrer"><strong>Show-tracker</strong><span>tracks what you're watching and where you left off</span></a></li>
+            <li><a href="https://github.com/vansasuu/UK-Job-Tracker" target="_blank" rel="noopener noreferrer"><strong>UK-Job-Tracker</strong><span>keeps every job application and its status in one place</span></a></li>
+            <li><a href="https://github.com/vansasuu/University-course-Tracker" target="_blank" rel="noopener noreferrer"><strong>University-course-Tracker</strong><span>keeps coursework, deadlines and grades organised</span></a></li>
+            <li><a href="https://github.com/vansasuu/Hand-Gesture-Volume-Control" target="_blank" rel="noopener noreferrer"><strong>Hand-Gesture-Volume-Control</strong><span>changes volume with a hand gesture, no touch</span></a></li>
+            <li><a href="https://github.com/vansasuu/neetcode-submissions" target="_blank" rel="noopener noreferrer"><strong>neetcode-submissions</strong><span>a public log of daily problem practice</span></a></li>
           </ul>
         </div>
 
