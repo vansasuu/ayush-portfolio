@@ -98,6 +98,7 @@ let driftHandler = null;
 function startDrift() {
   if (driftHandler) return;
   const driftEl = doc.querySelector('.pitch-lines');
+  const mottoEl = doc.querySelector('.motto');
   if (!driftEl || !('requestAnimationFrame' in window)) return;
 
   let ticking = false;
@@ -109,6 +110,7 @@ function startDrift() {
     if (y === lastY) return;
     lastY = y;
     driftEl.style.transform = 'translateY(' + y * -0.08 + 'px)';
+    if (mottoEl) mottoEl.style.transform = 'translate(-50%, calc(-50% + ' + y * -0.02 + 'px))';
   };
 
   const onScroll = () => {
@@ -129,6 +131,8 @@ function stopDrift() {
   }
   const driftEl = doc.querySelector('.pitch-lines');
   if (driftEl) driftEl.style.transform = '';
+  const mottoEl = doc.querySelector('.motto');
+  if (mottoEl) mottoEl.style.transform = '';
 }
 
 function initPitchDrift() {
