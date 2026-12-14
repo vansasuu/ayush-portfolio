@@ -200,4 +200,62 @@ function initReducedMotion() {
 root.classList.add('js'); // reveal hiding / stage dimming are scoped behind html.js
 initReducedMotion();
 
+// ---- interactive layer: clock, cursor, hero typing ------------------------
+
+function initClock() {
+  const el = doc.getElementById('clock');
+  if (!el) return;
+  const tick = () => {
+    el.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false });
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+function initCursor() {
+  const dot = doc.querySelector('.cursor');
+  const ring = doc.querySelector('.cursor-ring');
+  if (!dot || !ring || reduceMotionMatches()) return;
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
+  }, { passive: true });
+  const loop = () => {
+    rx += (mx - rx) * 0.16;
+    ry += (my - ry) * 0.16;
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+function initHeroTyping() {
+  const hero = doc.getElementById('hero-statement');
+  if (!hero || reduceMotionMatches()) return;
+  const text = hero.textContent.trim();
+  if (text.length < 2) return;
+  const caret = doc.createElement('span');
+  caret.className = 'caret';
+  hero.textContent = '';
+  hero.appendChild(caret);
+  let i = 0;
+  const step = () => {
+    if (i < text.length) {
+      caret.insertAdjacentText('beforebegin', text[i]);
+      i++;
+      setTimeout(step, 24 + Math.random() * 26);
+    } else {
+      caret.classList.add('done');
+    }
+  };
+  setTimeout(step, 350);
+}
+
+initClock();
+initCursor();
+initHeroTyping();
+
 export { initReveal, initSeasonTicker, initPitchDrift, initPipeline };
