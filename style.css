@@ -456,6 +456,16 @@ html.js .stage:not(.is-lit) { opacity: 0.2; }
   padding: 0.15rem 0.5rem;
   letter-spacing: 0.18em;
 }
+.wander-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-bottom: 0.25rem;
+  filter: saturate(0.9) contrast(1.02);
+}
 .wander-name {
   font-family: var(--font-display);
   font-size: 1.5rem;
