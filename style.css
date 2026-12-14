@@ -541,7 +541,9 @@ html.js .stage:not(.is-lit) { opacity: 0.2; }
   align-items: center;
   text-align: center;
 }
-#study h2 { margin-bottom: 3rem; }
+#study h2 { margin-bottom: 1.5rem; }
+#study .sub-head { margin-top: 2.5rem; }
+#study .sub-head:first-of-type { margin-top: 0; }
 .study-line {
   margin: 0;
   max-width: 40ch;
