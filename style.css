@@ -524,6 +524,15 @@ html.js .stage:not(.is-lit) { opacity: 0.2; }
   color: var(--muted);
 }
 
+.esports-line {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
 /* ---------- STUDY ---------- */
 #study { padding-block: clamp(7rem, 20vh, 14rem); }
 #study .wrap {
