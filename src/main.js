@@ -17,7 +17,7 @@ function revealAll() {
 }
 
 function lightAll() {
-  for (const el of doc.querySelectorAll('.stage[data-stage]')) el.classList.add('is-lit');
+  for (const el of doc.querySelectorAll('.pipe-stage')) el.classList.add('is-lit');
 }
 
 // ---- Motion 1: scroll reveal ---------------------------------------------
@@ -135,38 +135,67 @@ function initPitchDrift() {
   startDrift();
 }
 
-// ---- Motion 5: set-piece stage lighting -----------------------------------
+// ---- Motion 5: SchemaAdvisor pipeline (hover reveals + ▶ run sequence) ------
 
 let pipelineReady = false;
 
-function initPipeline() {
-  if (pipelineReady) return;
-  const stages = doc.querySelectorAll('.stage[data-stage]');
-  if (!stages.length) return;
-
-  if (!('IntersectionObserver' in window)) {
-    lightAll();
-    pipelineReady = true;
+function countUp(el, target) {
+  if (reduceMotionMatches()) {
+    el.textContent = target + ' ms';
     return;
   }
+  const t0 = performance.now();
+  const dur = 650;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    el.textContent = Math.round(target * p) + ' ms';
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-lit');
-        observer.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.5, rootMargin: '0px 0px -10% 0px' },
-  );
-
-  for (const stage of stages) {
-    const n = parseInt(stage.getAttribute('data-stage'), 10);
-    if (Number.isFinite(n)) stage.style.transitionDelay = n * 40 + 'ms';
-    observer.observe(stage);
-  }
+function initPipeline() {
+  if (pipelineReady) return;
+  const stages = doc.querySelectorAll('.pipe-stage');
+  const metric = doc.querySelector('.pipe-metric');
+  if (!stages.length) return;
   pipelineReady = true;
+
+  const run = () => {
+    if (reduceMotionMatches()) {
+      lightAll();
+      if (metric) metric.textContent = '173 ms';
+      return;
+    }
+    stages.forEach((s) => s.classList.remove('is-lit'));
+    stages.forEach((s, i) => {
+      setTimeout(() => s.classList.add('is-lit'), 110 * i);
+    });
+    if (metric) {
+      setTimeout(() => countUp(metric, 173), stages.length * 110);
+    }
+  };
+
+  const btn = doc.querySelector('.run-btn');
+  if (btn) btn.addEventListener('click', run);
+
+  // one-time preview when the set-piece scrolls into view
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          run();
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    const setpiece = doc.querySelector('.setpiece');
+    if (setpiece) obs.observe(setpiece);
+  } else {
+    run();
+  }
 }
 
 // ---- reduced-motion gate ---------------------------------------------------

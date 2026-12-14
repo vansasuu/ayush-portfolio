@@ -44,70 +44,58 @@
         <p class="lede">I like building backend systems that are tested and containerised, and using knowledge graphs to keep LLM output reliable.</p>
 
         <div class="setpiece">
-          <h3>SchemaAdvisor — natural language to PostgreSQL</h3>
-          <p class="sub">Turns natural-language requirements into a validated PostgreSQL schema.</p>
-          <svg class="pipeline" viewBox="0 0 480 1360" aria-hidden="true" focusable="false" role="presentation">
-            <line class="flow-rail" x1="120" y1="120" x2="120" y2="1280" />
-            <g class="io io-in">
-              <circle class="io-ring" cx="120" cy="60" r="7" />
-              <text class="io-label" x="150" y="64">natural language</text>
-            </g>
-            <g class="stage" data-stage="1">
-              <circle class="stage-ring" cx="120" cy="200" r="36" />
-              <text class="stage-num" x="120" y="206" text-anchor="middle">01</text>
-              <text class="stage-label" x="188" y="206">parse requirement</text>
-            </g>
-            <g class="stage" data-stage="2">
-              <circle class="stage-ring" cx="120" cy="350" r="36" />
-              <text class="stage-num" x="120" y="356" text-anchor="middle">02</text>
-              <text class="stage-label" x="188" y="356">map to taxonomy</text>
-            </g>
-            <g class="stage" data-stage="3">
-              <circle class="stage-ring" cx="120" cy="500" r="36" />
-              <text class="stage-num" x="120" y="506" text-anchor="middle">03</text>
-              <text class="stage-label" x="188" y="506">order tables</text>
-            </g>
-            <g class="stage" data-stage="4">
-              <circle class="stage-ring" cx="120" cy="650" r="36" />
-              <text class="stage-num" x="120" y="656" text-anchor="middle">04</text>
-              <text class="stage-label" x="188" y="656">break cycles</text>
-            </g>
-            <g class="stage" data-stage="5">
-              <circle class="stage-ring" cx="120" cy="800" r="36" />
-              <text class="stage-num" x="120" y="806" text-anchor="middle">05</text>
-              <text class="stage-label" x="188" y="806">GraphRAG retrieve</text>
-            </g>
-            <g class="stage" data-stage="6">
-              <circle class="stage-ring" cx="120" cy="950" r="36" />
-              <text class="stage-num" x="120" y="956" text-anchor="middle">06</text>
-              <text class="stage-label" x="188" y="956">constrain LLM</text>
-            </g>
-            <g class="stage" data-stage="7">
-              <circle class="stage-ring" cx="120" cy="1100" r="36" />
-              <text class="stage-num" x="120" y="1106" text-anchor="middle">07</text>
-              <text class="stage-label" x="188" y="1106">validate live</text>
-            </g>
-            <g class="stage" data-stage="8">
-              <circle class="stage-ring" cx="120" cy="1250" r="36" />
-              <text class="stage-num" x="120" y="1256" text-anchor="middle">08</text>
-              <text class="stage-label" x="188" y="1256">emit schema</text>
-            </g>
-            <g class="io io-out">
-              <circle class="io-ring" cx="120" cy="1280" r="7" />
-              <text class="io-label" x="150" y="1284">validated PostgreSQL</text>
-              <text class="io-metric" x="150" y="1310">173 ms</text>
-            </g>
-          </svg>
-          <ol class="stage-list sr-only">
-            <li>parse requirement</li>
-            <li>map to taxonomy</li>
-            <li>order tables</li>
-            <li>break cycles</li>
-            <li>GraphRAG retrieve</li>
-            <li>constrain LLM</li>
-            <li>validate live</li>
-            <li>emit schema</li>
+          <div class="setpiece-head">
+            <h3>SchemaAdvisor — natural language to PostgreSQL</h3>
+            <p class="sub">Turns natural-language requirements into a validated PostgreSQL schema.</p>
+            <button class="run-btn" type="button" aria-controls="pipeline" aria-label="Run the SchemaAdvisor pipeline">▶ run</button>
+          </div>
+
+          <ol class="pipeline" id="pipeline">
+            <li class="pipe-stage">
+              <span class="pipe-num">01</span>
+              <span class="pipe-label">parse requirement</span>
+              <span class="pipe-desc">Split the natural-language ask into entities and fields.</span>
+            </li>
+            <li class="pipe-stage">
+              <span class="pipe-num">02</span>
+              <span class="pipe-label">map to taxonomy</span>
+              <span class="pipe-desc">Ground every table and column in the Neo4j knowledge graph.</span>
+            </li>
+            <li class="pipe-stage">
+              <span class="pipe-num">03</span>
+              <span class="pipe-label">order tables</span>
+              <span class="pipe-desc">Kahn's topological sort orders tables by dependency.</span>
+            </li>
+            <li class="pipe-stage">
+              <span class="pipe-num">04</span>
+              <span class="pipe-label">break cycles</span>
+              <span class="pipe-desc">DFS breaks circular foreign keys.</span>
+            </li>
+            <li class="pipe-stage">
+              <span class="pipe-num">05</span>
+              <span class="pipe-label">GraphRAG retrieve</span>
+              <span class="pipe-desc">Hybrid retrieval — TF-IDF cosine + semantic fallback.</span>
+            </li>
+            <li class="pipe-stage">
+              <span class="pipe-num">06</span>
+              <span class="pipe-label">constrain LLM</span>
+              <span class="pipe-desc">The graph keeps Claude's output on the taxonomy.</span>
+            </li>
+            <li class="pipe-stage">
+              <span class="pipe-num">07</span>
+              <span class="pipe-label">validate live</span>
+              <span class="pipe-desc">Every schema checked against live PostgreSQL.</span>
+            </li>
+            <li class="pipe-stage">
+              <span class="pipe-num">08</span>
+              <span class="pipe-label">emit schema</span>
+              <span class="pipe-desc">Validated DDL, ready to run.</span>
+            </li>
           </ol>
+
+          <p class="pipe-result" aria-live="polite">
+            <span class="pipe-metric">173 ms</span> — validated on live PostgreSQL
+          </p>
         </div>
 
         <div class="reports">
@@ -156,6 +144,17 @@
             <p class="desc">Autoencoder-based framework securing Kubernetes clusters against novel multi-cloud attacks.</p>
             <p class="paper">Unsupervised ML-based Anomaly Detection for Containerised Multi-Cloud Environments</p>
           </article>
+        </div>
+
+        <div class="more-work" data-reveal>
+          <h3>More work</h3>
+          <ul class="work-list">
+            <li><a href="https://github.com/vansasuu/Show-tracker" target="_blank" rel="noopener noreferrer"><strong>Show-tracker</strong><span>TV-show tracker · TMDB</span></a></li>
+            <li><a href="https://github.com/vansasuu/UK-Job-Tracker" target="_blank" rel="noopener noreferrer"><strong>UK-Job-Tracker</strong><span>job search + application dashboard</span></a></li>
+            <li><a href="https://github.com/vansasuu/University-course-Tracker" target="_blank" rel="noopener noreferrer"><strong>University-course-Tracker</strong><span>coursework, deadlines &amp; grades</span></a></li>
+            <li><a href="https://github.com/vansasuu/Hand-Gesture-Volume-Control" target="_blank" rel="noopener noreferrer"><strong>Hand-Gesture-Volume-Control</strong><span>OpenCV + MediaPipe</span></a></li>
+            <li><a href="https://github.com/vansasuu/neetcode-submissions" target="_blank" rel="noopener noreferrer"><strong>neetcode-submissions</strong><span>daily practice · C++ &amp; Python</span></a></li>
+          </ul>
         </div>
 
         <figure class="photo-slot" data-reveal>
