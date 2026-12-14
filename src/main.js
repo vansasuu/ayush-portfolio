@@ -178,20 +178,32 @@ function initClock() {
 }
 
 function initCursor() {
-  const dot = doc.querySelector('.cursor');
-  const ring = doc.querySelector('.cursor-ring');
-  if (!dot || !ring || reduceMotionMatches()) return;
+  const dot = doc.querySelector('.cursor-dot');
+  const ghost = doc.querySelector('.cursor-ghost');
+  const line = doc.querySelector('.cursor-line');
+  const coords = doc.querySelector('.cursor-coords');
+  if (!dot || !ghost || !line || !coords) return;
+  if (reduceMotionMatches()) return;
   if (window.matchMedia('(pointer: coarse)').matches) return;
-  let mx = -100, my = -100, rx = -100, ry = -100;
+
+  let mx = -100, my = -100, gx = -100, gy = -100;
+
   window.addEventListener('mousemove', (e) => {
     mx = e.clientX;
     my = e.clientY;
     dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
+    coords.style.transform = 'translate(' + (mx + 14) + 'px,' + (my + 18) + 'px)';
+    coords.textContent = mx + ' · ' + my;
   }, { passive: true });
+
   const loop = () => {
-    rx += (mx - rx) * 0.16;
-    ry += (my - ry) * 0.16;
-    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+    gx += (mx - gx) * 0.09;
+    gy += (my - gy) * 0.09;
+    ghost.style.transform = 'translate(' + gx + 'px,' + gy + 'px) translate(-50%,-50%)';
+    line.setAttribute('x1', mx);
+    line.setAttribute('y1', my);
+    line.setAttribute('x2', gx);
+    line.setAttribute('y2', gy);
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
