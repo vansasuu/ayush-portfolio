@@ -231,8 +231,215 @@ function initHeroTyping() {
   setTimeout(step, 350);
 }
 
+// Music: tap a cover to play that album with Spotify's official player (loaded only on click)
+function initAlbums() {
+  const player = doc.getElementById('album-player');
+  if (!player) return;
+  doc.querySelectorAll('.album-play').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const id = link.dataset.album;
+      if (!id) return;
+      e.preventDefault();
+      const card = link.closest('.album-card');
+      const already = card.classList.contains('is-playing');
+      doc.querySelectorAll('.album-card.is-playing').forEach((c) => c.classList.remove('is-playing'));
+      if (already) { player.hidden = true; player.replaceChildren(); return; }
+      card.classList.add('is-playing');
+      const frame = doc.createElement('iframe');
+      frame.src = `https://open.spotify.com/embed/album/${id}?utm_source=generator&theme=0`;
+      frame.title = link.getAttribute('aria-label') || 'Spotify player';
+      frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      frame.loading = 'lazy';
+      player.replaceChildren(frame);
+      player.hidden = false;
+      player.scrollIntoView({ behavior: reduceMotionMatches() ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  });
+}
+
+// Wander: a flat world you can spin like a globe, zoom (map only) and tap for each place
+function initMap() {
+  const fig = doc.querySelector('.wander-map');
+  if (!fig) return;
+  const svg = fig.querySelector('svg');
+  const pins = [...fig.querySelectorAll('.pin')];
+  const img = doc.getElementById('map-card-img');
+  const kind = doc.getElementById('map-card-kind');
+  const name = doc.getElementById('map-card-name');
+  const dots = svg.querySelector('.map-dots');
+  const dotsA = svg.querySelector('.dots-a');
+  const dotsB = svg.querySelector('.dots-b');
+  const W = 1080, H = 408, MAX = 8;
+
+  // every marker's original map position (x, y) in map units
+  const parse = (g) => { const m = g.getAttribute('transform').match(/translate\(([-\d.]+) ([-\d.]+)\)/); return { x: +m[1], y: +m[2] }; };
+  const marks = [...fig.querySelectorAll('.pin, .home-static')].map((g) => ({ g, ...parse(g) }));
+  const home = marks.find((m) => m.g.classList.contains('home-static'));
+  const routes = [...fig.querySelectorAll('.route')].map((r) => ({ r, pin: marks.find((m) => m.g.dataset.i === r.dataset.i) }));
+
+  // the world spins sideways (rot, wraps around like a globe); zoom is a centred window of width w
+  let rot = 0, w = W, cy = H / 2;
+  let tRot = 0, tW = W, tCy = H / 2, raf = 0;
+  const mod = (a, n) => ((a % n) + n) % n;
+  const zoom = () => W / w;
+  const viewY = () => { const h = w * H / W; return Math.min(H - h, Math.max(0, cy - h / 2)); };
+  const screenX = (x) => mod(x - rot, W);
+
+  const paint = () => {
+    const h = w * H / W;
+    svg.setAttribute('viewBox', `${(W - w) / 2} ${viewY()} ${w} ${h}`);
+    const r = mod(rot, W);
+    dotsA.setAttribute('transform', `translate(${-r} 0)`);
+    dotsB.setAttribute('transform', `translate(${W - r} 0)`);
+    const z = zoom();
+    dots.style.strokeWidth = (4.4 / Math.pow(z, 0.6)).toFixed(2);
+    const sc = (1 / Math.sqrt(z)).toFixed(3);
+    for (const m of marks) m.g.setAttribute('transform', `translate(${screenX(m.x).toFixed(1)} ${m.y}) scale(${sc})`);
+    const hx = screenX(home.x);
+    for (const { r: el, pin } of routes) {
+      if (!pin) continue;
+      let px = screenX(pin.x);
+      if (px - hx > W / 2) px -= W; else if (hx - px > W / 2) px += W;   // take the short way round
+      const mx = (px + hx) / 2, my = (pin.y + home.y) / 2;
+      const lift = Math.max(12, Math.hypot(px - hx, pin.y - home.y) * 0.28);
+      el.setAttribute('d', `M${hx.toFixed(1)} ${home.y}Q${mx.toFixed(1)} ${(my - lift).toFixed(1)} ${px.toFixed(1)} ${pin.y}`);
+    }
+    fig.classList.toggle('is-zoomed', z > 1.01);
+    fig.querySelector('.mz-reset').hidden = z <= 1.01 && Math.abs(mod(rot + W / 2, W) - W / 2) < 1;
+  };
+  const clampW = (v) => Math.min(W, Math.max(W / MAX, v));
+  const animate = () => {
+    cancelAnimationFrame(raf);
+    if (reduceMotionMatches()) { rot = tRot; w = tW; cy = tCy; paint(); return; }
+    const step = () => {
+      const k = 0.22;
+      rot += (tRot - rot) * k; w += (tW - w) * k; cy += (tCy - cy) * k;
+      const done = Math.abs(tRot - rot) < 0.2 && Math.abs(tW - w) < 0.2 && Math.abs(tCy - cy) < 0.2;
+      if (done) { rot = tRot; w = tW; cy = tCy; }
+      paint();
+      if (!done) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  const setNow = () => { cancelAnimationFrame(raf); tRot = rot; tW = w; tCy = cy; paint(); };
+  // map units under a screen point (in the un-spun world: add rot back)
+  const toMap = (clientX, clientY) => {
+    const b = svg.getBoundingClientRect();
+    const h = w * H / W;
+    return { sx: (W - w) / 2 + (clientX - b.left) / b.width * w, y: viewY() + (clientY - b.top) / b.height * h };
+  };
+  // zoom by f keeping the screen point (sx, y) still
+  const zoomAt = (f, sx, y, instant) => {
+    const w0 = instant ? w : tW, w1 = clampW(w0 / f);
+    const cx = W / 2;
+    const r0 = instant ? rot : tRot, c0 = instant ? cy : tCy;
+    const nr = r0 + (sx - cx) * (1 - w1 / w0);
+    const ncy = y - (y - c0) * (w1 / w0);
+    if (instant) { rot = nr; w = w1; cy = ncy; setNow(); } else { tRot = nr; tW = w1; tCy = ncy; animate(); }
+  };
+  fig.querySelector('.mz-in').addEventListener('click', () => zoomAt(1.8, W / 2, tCy));
+  fig.querySelector('.mz-out').addEventListener('click', () => zoomAt(1 / 1.8, W / 2, tCy));
+  fig.querySelector('.mz-reset').addEventListener('click', () => { tW = W; tCy = H / 2; tRot = Math.round(tRot / W) * W; animate(); });
+
+  // wheel: trackpad pinch (ctrlKey) zooms; a sideways swipe spins; plain vertical scroll stays with the page
+  svg.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) {
+      e.preventDefault();
+      const p = toMap(e.clientX, e.clientY);
+      zoomAt(Math.exp(-e.deltaY * 0.01), p.sx, p.y, true);
+    } else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      e.preventDefault();
+      rot += e.deltaX * (w / svg.getBoundingClientRect().width);
+      setNow();
+    } else if (zoom() > 1.01) {
+      e.preventDefault();
+      const p = toMap(e.clientX, e.clientY);
+      zoomAt(Math.exp(-e.deltaY * 0.002), p.sx, p.y, true);
+    }
+  }, { passive: false });
+
+  // pointers: drag spins (and pans up/down when zoomed); two fingers pinch
+  const pts = new Map();
+  let last = null, pinch = null, moved = 0;
+  svg.addEventListener('pointerdown', (e) => {
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved = 0;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); last = null; }
+    else last = { x: e.clientX, y: e.clientY };
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const b = svg.getBoundingClientRect();
+    if (pts.size === 2 && pinch) {
+      const [p1, p2] = [...pts.values()];
+      const d = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+      const p = toMap((p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+      zoomAt(d / pinch, p.sx, p.y, true);
+      pinch = d; moved += 10;
+    } else if (last) {
+      const dx = e.clientX - last.x, dy = e.clientY - last.y;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (moved > 4) { fig.classList.add('is-dragging'); if (!svg.hasPointerCapture(e.pointerId)) svg.setPointerCapture(e.pointerId); }
+      rot -= dx / b.width * w;
+      if (zoom() > 1.01) cy -= dy / b.height * (w * H / W);
+      setNow();
+      last = { x: e.clientX, y: e.clientY };
+    }
+  });
+  const end = (e) => {
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (!pts.size) { last = null; fig.classList.remove('is-dragging'); }
+  };
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', end);
+  svg.addEventListener('click', (e) => { const dragged = moved > 6; moved = 0; if (dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+  // the place card
+  const live = new Image();
+  live.onload = () => { if (!fig.querySelector('.pin.is-on')) { img.src = live.src; img.alt = 'Sheffield'; img.hidden = false; } };
+  live.src = 'src/place-sheffield.jpg';
+  const show = (pin) => {
+    fig.querySelectorAll('.is-on').forEach((el) => el.classList.remove('is-on'));
+    pin.classList.add('is-on');
+    const route = fig.querySelector(`.route[data-i="${pin.dataset.i}"]`);
+    if (route) route.classList.add('is-on');
+    const k = pin.dataset.kind;
+    kind.textContent = { been: 'Been there', home: 'Home', hometown: 'Hometown' }[k] || 'On my list';
+    name.textContent = pin.dataset.name;
+    if (pin.dataset.img) {
+      img.hidden = false;
+      img.onerror = () => { img.hidden = true; };
+      img.src = pin.dataset.img;
+      img.alt = pin.dataset.name;
+    } else {
+      img.hidden = true;
+      img.removeAttribute('src');
+    }
+  };
+  pins.forEach((pin) => {
+    const m = marks.find((x) => x.g === pin);
+    pin.addEventListener('click', () => {
+      show(pin);
+      // spin the world so the place comes to the middle, and fly in a little
+      const target = m.x - W / 2;
+      tRot = rot + (mod(target - rot + W / 2, W) - W / 2);
+      if (W / tW < 2.5) tW = W / 2.5;
+      tCy = m.y;
+      animate();
+    });
+    pin.addEventListener('mouseenter', () => show(pin));
+    pin.addEventListener('focus', () => show(pin));
+    pin.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin.click(); } });
+  });
+  paint();
+}
+
 initClock();
 initCursor();
 initHeroTyping();
+initAlbums();
+initMap();
 
 export { initReveal, initSeasonTicker, initPitchDrift };
