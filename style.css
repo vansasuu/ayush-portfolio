@@ -1243,3 +1243,10 @@ html.js [data-reveal]:not(.is-revealed) {
 @media (pointer: coarse) { .ball-label::after { content: " (tap)"; } }
 
 
+
+/* Wander has its own photo backdrop: the pitch and ball step off while it fills the screen */
+.pitch-lines, .ball, .ball-hint { transition: opacity 0.6s ease, visibility 0.6s; }
+.pitch-off .pitch-lines,
+.pitch-off .ball,
+.pitch-off .ball-hint,
+.pitch-off .goal-toast { opacity: 0 !important; visibility: hidden; }

@@ -508,6 +508,18 @@ function initBall() {
   let x, y, vx = 0, vy = 0, spin = 0, running = false, last = 0, cooldown = 0, kicked = false;
   let px = null, py = null, pvx = 0, pvy = 0, pt = 0;
 
+  // Wander has its own background: the pitch and ball leave while it sits in the middle of
+  // the screen, and come back (ball where it was, at rest) once you scroll on to Study.
+  const root = doc.documentElement;
+  const off = () => root.classList.contains('pitch-off');
+  const wander = doc.getElementById('wander');
+  if (wander && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      root.classList.toggle('pitch-off', e.isIntersecting);
+      if (e.isIntersecting) { vx = 0; vy = 0; }
+    }, { rootMargin: '-50% 0px -50% 0px' }).observe(wander);
+  }
+
   // home = the pitch's centre spot (falls back to the middle of the screen)
   const home = () => {
     const spot = doc.querySelector('.pitch-spot circle');
@@ -591,7 +603,7 @@ function initBall() {
 
   // mouse: the cursor is the foot; kick strength follows how fast it moves
   window.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || off()) return;
     const now = performance.now();
     if (px !== null) {
       const dtm = Math.max(1, now - pt) / 16.67;
@@ -609,7 +621,7 @@ function initBall() {
 
   // touch: tap near the ball to flick it away from your finger
   window.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse') return;
+    if (e.pointerType === 'mouse' || off()) return;
     const dx = x - e.clientX, dy = y - e.clientY, d = Math.hypot(dx, dy);
     if (d < Math.max(R * 3, 40) && d > 0) kick(dx / d, dy / d, 22);
   }, { passive: true });
