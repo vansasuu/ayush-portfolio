@@ -129,6 +129,7 @@
 
     <!-- 02 · WANDER -->
     <section id="wander" data-season="02" aria-labelledby="wander-h">
+      <div class="wander-bg" aria-hidden="true"><img class="wbg" alt=""><img class="wbg" alt=""></div>
       <div class="wrap">
         <p class="scene-label">02</p>
         <h2 id="wander-h">Wander</h2>
@@ -274,10 +275,54 @@
 
   <!-- fixed texture + margin ticker (decorative, aria-hidden) -->
   <div class="pitch-lines" aria-hidden="true">
-    <span class="pl-half"></span>
-    <span class="pl-circle"></span>
-    <span class="pl-box pl-box--l"></span>
-    <span class="pl-box pl-box--r"></span>
+    <!-- a full-size pitch, drawn in metres (68 × 105), with goals and corner flags -->
+    <svg class="pitch" viewBox="-7 -9 82 123" preserveAspectRatio="xMidYMid meet" focusable="false">
+      <defs>
+        <pattern id="pitch-net" width="0.8" height="0.8" patternUnits="userSpaceOnUse">
+          <path d="M0 0 L0.8 0.8 M0.8 0 L0 0.8" class="net-mesh"/>
+        </pattern>
+      </defs>
+      <rect class="pitch-grass" x="-4" y="-4" width="76" height="113" rx="1"/>
+      <g class="pitch-stripes">
+        <rect x="-4" y="0" width="76" height="8.75"/><rect x="-4" y="17.5" width="76" height="8.75"/>
+        <rect x="-4" y="35" width="76" height="8.75"/><rect x="-4" y="52.5" width="76" height="8.75"/>
+        <rect x="-4" y="70" width="76" height="8.75"/><rect x="-4" y="87.5" width="76" height="8.75"/>
+      </g>
+      <g class="pitch-mark">
+        <rect x="0" y="0" width="68" height="105"/>
+        <line x1="0" y1="52.5" x2="68" y2="52.5"/>
+        <circle cx="34" cy="52.5" r="9.15"/>
+        <!-- penalty areas, six-yard boxes, D arcs -->
+        <rect x="13.84" y="0" width="40.32" height="16.5"/>
+        <rect x="24.84" y="0" width="18.32" height="5.5"/>
+        <path d="M26.69 16.5 A9.15 9.15 0 0 0 41.31 16.5"/>
+        <rect x="13.84" y="88.5" width="40.32" height="16.5"/>
+        <rect x="24.84" y="99.5" width="18.32" height="5.5"/>
+        <path d="M26.69 88.5 A9.15 9.15 0 0 1 41.31 88.5"/>
+        <!-- corner arcs -->
+        <path d="M1 0 A1 1 0 0 1 0 1"/>
+        <path d="M68 1 A1 1 0 0 1 67 0"/>
+        <path d="M67 105 A1 1 0 0 1 68 104"/>
+        <path d="M0 104 A1 1 0 0 1 1 105"/>
+      </g>
+      <g class="pitch-spot">
+        <circle cx="34" cy="52.5" r="0.4"/><circle cx="34" cy="11" r="0.35"/><circle cx="34" cy="94" r="0.35"/>
+      </g>
+      <!-- goals: net + posts + crossbar -->
+      <g class="pitch-goal">
+        <rect class="goal-net" x="30.34" y="-2.2" width="7.32" height="2.2"/>
+        <path class="goal-frame" d="M30.34 0 L30.34 -2.2 L37.66 -2.2 L37.66 0"/>
+        <rect class="goal-net" x="30.34" y="105" width="7.32" height="2.2"/>
+        <path class="goal-frame" d="M30.34 105 L30.34 107.2 L37.66 107.2 L37.66 105"/>
+      </g>
+      <!-- corner flags: pole + pennant (the pennant flutters) -->
+      <g class="pitch-flags">
+        <g transform="translate(0 0)"><line class="flag-pole" x1="0" y1="0" x2="0" y2="-4"/><path class="flag" d="M0 -4 L2.4 -3.4 L0 -2.7 Z"/></g>
+        <g transform="translate(68 0)"><line class="flag-pole" x1="0" y1="0" x2="0" y2="-4"/><path class="flag" d="M0 -4 L-2.4 -3.4 L0 -2.7 Z"/></g>
+        <g transform="translate(0 105)"><line class="flag-pole" x1="0" y1="0" x2="0" y2="-4"/><path class="flag" d="M0 -4 L2.4 -3.4 L0 -2.7 Z"/></g>
+        <g transform="translate(68 105)"><line class="flag-pole" x1="0" y1="0" x2="0" y2="-4"/><path class="flag" d="M0 -4 L-2.4 -3.4 L0 -2.7 Z"/></g>
+      </g>
+    </svg>
   </div>
   <div class="grain" aria-hidden="true"></div>
   <div class="motto" aria-hidden="true">

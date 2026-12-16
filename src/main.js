@@ -408,6 +408,7 @@ function initMap() {
     const k = pin.dataset.kind;
     kind.textContent = { been: 'Been there', home: 'Home', hometown: 'Hometown' }[k] || 'On my list';
     name.textContent = pin.dataset.name;
+    setWanderBg(pin.dataset.img);
     if (pin.dataset.img) {
       img.hidden = false;
       img.onerror = () => { img.hidden = true; };
@@ -436,7 +437,66 @@ function initMap() {
   paint();
 }
 
+// Wander backdrop: crossfade the section background to the chosen place's photo
+const wanderBg = (() => {
+  const layers = [...doc.querySelectorAll('.wander-bg .wbg')];
+  let front = 0, current = '';
+  return (src) => {
+    if (layers.length < 2 || !src || src === current) return;
+    current = src;
+    const next = layers[1 - front];
+    const pre = new Image();
+    pre.onload = () => {
+      if (current !== src) return;
+      next.src = src;
+      layers[front].classList.remove('is-on');
+      next.classList.add('is-on');
+      front = 1 - front;
+    };
+    pre.src = src;
+  };
+})();
+// Cycle: on its own the backdrop moves through every place every few seconds
+// (only while Wander is on screen, never with reduced motion). Picking a place
+// holds it for a while before the cycle carries on from there.
+const wanderCycle = (() => {
+  const CYCLE_EVERY = 6000, HOLD = 12000;
+  const srcs = [...new Set([...doc.querySelectorAll('#wander .pin[data-img]')].map((p) => p.dataset.img))];
+  const still = window.matchMedia(REDUCED_MOTION).matches;
+  let i = 0, timer = 0, onScreen = false;
+  const run = (delay) => {
+    clearTimeout(timer);
+    if (still || !onScreen || doc.hidden || srcs.length < 2) return;
+    timer = setTimeout(() => { i = (i + 1) % srcs.length; wanderBg(srcs[i]); run(CYCLE_EVERY); }, delay);
+  };
+  const section = doc.getElementById('wander');
+  if (section && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(CYCLE_EVERY); }, { threshold: 0.15 }).observe(section);
+    doc.addEventListener('visibilitychange', () => run(CYCLE_EVERY));
+  }
+  return {
+    picked(src) {
+      const at = srcs.indexOf(src);
+      if (at >= 0) i = at;
+      run(HOLD);
+    },
+  };
+})();
+
+function setWanderBg(src) { wanderBg(src); wanderCycle.picked(src); }
+
+function initWanderCards() {
+  wanderBg('src/place-sheffield.jpg');
+  doc.querySelectorAll('#wander .wander-item').forEach((item) => {
+    const photo = item.querySelector('.wander-img');
+    if (!photo) return;
+    const src = photo.getAttribute('src');
+    ['mouseenter', 'focusin', 'click'].forEach((ev) => item.addEventListener(ev, () => setWanderBg(src)));
+  });
+}
+
 initClock();
+initWanderCards();
 initCursor();
 initHeroTyping();
 initAlbums();

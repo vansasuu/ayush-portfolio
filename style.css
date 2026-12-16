@@ -842,42 +842,42 @@ h3 {
 /* ---------- FIXED TEXTURE ---------- */
 .pitch-lines {
   position: fixed;
-  top: -40vh;
+  top: 0;
   left: 0;
   right: 0;
-  height: 180vh;
+  height: 115vh;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.08;
   will-change: transform;
 }
-.pl-half {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: var(--bone);
+/* the pitch: lines stay faint so text reads; goals and flags carry a touch more */
+.pitch { display: block; width: 100%; height: 100%; }
+/* a real pitch: mown grass, clear white lines; landscape screens turn it sideways to fill the view */
+.pitch-grass { fill: #0d3a1e; }
+.pitch-stripes rect { fill: #12482a; }
+.pitch-mark { fill: none; stroke: #f4f1e6; stroke-width: 1.6px; vector-effect: non-scaling-stroke; opacity: 0.32; }
+.pitch-mark * { vector-effect: non-scaling-stroke; }
+.pitch-spot circle { fill: #f4f1e6; opacity: 0.4; }
+.goal-net { fill: url(#pitch-net); opacity: 0.45; }
+.net-mesh { stroke: var(--bone); stroke-width: 0.07; fill: none; }
+.goal-frame { fill: none; stroke: var(--bone); stroke-width: 2.4px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
+.flag-pole { stroke: var(--bone); stroke-width: 1.6px; vector-effect: non-scaling-stroke; stroke-linecap: round; opacity: 0.6; }
+.flag { fill: var(--clay); opacity: 0.85; transform-box: fill-box; transform-origin: left center; }
+.pitch-flags g:nth-child(even) .flag { transform-origin: right center; }
+@media (prefers-reduced-motion: no-preference) {
+  .flag { animation: flag-flutter 2.6s ease-in-out infinite; }
+  .pitch-flags g:nth-child(2) .flag { animation-delay: -0.7s; }
+  .pitch-flags g:nth-child(3) .flag { animation-delay: -1.3s; }
+  .pitch-flags g:nth-child(4) .flag { animation-delay: -1.9s; }
 }
-.pl-circle {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(70vmin, 540px);
-  height: min(70vmin, 540px);
-  transform: translate(-50%, -50%);
-  border: 1px solid var(--bone);
-  border-radius: 50%;
+@media (orientation: landscape) {
+  .pitch { position: absolute; left: 50%; top: 50%; width: 115vh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
 }
-.pl-box {
-  position: absolute;
-  top: 74%;
-  width: 18vw;
-  height: 12vh;
-  border: 1px solid var(--bone);
+@keyframes flag-flutter {
+  0%, 100% { transform: scaleX(1) skewY(0deg); }
+  30% { transform: scaleX(0.82) skewY(6deg); }
+  60% { transform: scaleX(0.95) skewY(-4deg); }
 }
-.pl-box--l { left: 6vw; border-top: 0; border-right: 0; }
-.pl-box--r { right: 6vw; border-top: 0; border-left: 0; }
 
 .grain {
   position: fixed;
@@ -914,8 +914,8 @@ h3 {
 
 @keyframes motto-float {
   0%   { opacity: 0; transform: translateY(18px); }
-  12%  { opacity: 0.20; }
-  30%  { opacity: 0.20; transform: translateY(0); }
+  12%  { opacity: 0.10; }
+  30%  { opacity: 0.10; transform: translateY(0); }
   42%  { opacity: 0; transform: translateY(-18px); }
   100% { opacity: 0; transform: translateY(-18px); }
 }
@@ -1045,7 +1045,7 @@ html.js [data-reveal]:not(.is-revealed) {
   html.js [data-reveal]:not(.is-revealed) { opacity: 1; transform: none; }
   .pitch-lines { transform: none !important; }
   .motto { display: flex; gap: 1.4ch; justify-content: center; align-items: center; }
-  .motto-word { animation: none; opacity: 0.07; grid-area: auto; }
+  .motto-word { animation: none; opacity: 0.04; grid-area: auto; }
 }
 
 /* ---------- INTERACTIVE LAYER ---------- */
@@ -1158,4 +1158,29 @@ html.js [data-reveal]:not(.is-revealed) {
 @media (max-width: 599px) {
   .work-list a { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
   .work-list span { margin-left: 0; white-space: normal; }
+}
+
+/* ---------- WANDER: interactive background ----------
+   The section's backdrop crossfades to the photo of whichever place you
+   point at (map pin or top-3 card). Two stacked images swap roles. */
+#wander { position: relative; isolation: isolate; overflow: hidden; }
+.wander-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.wander-bg::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, var(--forest) 0%, rgba(7, 19, 12, 0.5) 16%, rgba(7, 19, 12, 0.6) 84%, var(--forest) 100%),
+    radial-gradient(ellipse at center, rgba(7, 19, 12, 0.2), rgba(7, 19, 12, 0.7));
+}
+.wbg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: saturate(0.85);
+}
+.wbg.is-on { opacity: 0.8; }
+@media (prefers-reduced-motion: no-preference) {
+  .wbg { transition: opacity 0.9s ease, transform 8s ease-out; transform: scale(1.08); }
+  .wbg.is-on { transform: scale(1); }
 }
