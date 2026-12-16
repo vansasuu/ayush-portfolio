@@ -495,8 +495,137 @@ function initWanderCards() {
   });
 }
 
+// A football you can kick with the mouse (or flick with a finger). Rolls with friction,
+// bounces off the screen edges, and scores if it lands in one of the pitch's goals.
+function initBall() {
+  const ball = doc.querySelector('.ball');
+  if (!ball) return;
+  const toast = doc.querySelector('.goal-toast');
+  const hint = doc.querySelector('.ball-hint');
+  const R = ball.offsetWidth / 2 || 8;
+  const HIT = Math.max(R + 4, 14); // small ball, but still easy to catch with the cursor
+  const FRICTION = 0.986, BOUNCE = 0.72, MAX = 38;
+  let x, y, vx = 0, vy = 0, spin = 0, running = false, last = 0, cooldown = 0, kicked = false;
+  let px = null, py = null, pvx = 0, pvy = 0, pt = 0;
+
+  // home = the pitch's centre spot (falls back to the middle of the screen)
+  const home = () => {
+    const spot = doc.querySelector('.pitch-spot circle');
+    const r = spot && spot.getBoundingClientRect();
+    const ok = r && r.width && r.top > 0 && r.bottom < innerHeight;
+    x = ok ? r.left + r.width / 2 : innerWidth / 2;
+    y = ok ? r.top + r.height / 2 : innerHeight / 2;
+    vx = vy = 0; draw();
+  };
+  const draw = () => {
+    ball.style.transform = `translate(${x - R}px, ${y - R}px) rotate(${spin}rad)`;
+    if (hint) hint.style.transform = `translate(${x}px, ${y}px)`;
+  };
+  const cheer = () => {
+    if (!toast) return;
+    toast.classList.remove('is-on'); void toast.offsetWidth; toast.classList.add('is-on');
+  };
+
+  // Each goal has one open side (the mouth, facing the pitch). The ball scores only by
+  // crossing the mouth from the pitch side; from behind or the sides the goal is solid.
+  const goals = () => [...doc.querySelectorAll('.goal-net')].map((g) => {
+    const r = g.getBoundingClientRect();
+    if (!r.width) return null;
+    const across = r.height > r.width; // goal sits on a left/right goal line
+    const towardCentre = across ? (r.left + r.width / 2 < innerWidth / 2 ? 1 : -1) : (r.top + r.height / 2 < innerHeight / 2 ? 1 : -1);
+    return { r, across, dir: towardCentre }; // dir: which way the mouth faces
+  }).filter(Boolean);
+
+  const throughGoals = (ox, oy) => {
+    for (const { r, across, dir } of goals()) {
+      const inside = x > r.left - R && x < r.right + R && y > r.top - R && y < r.bottom + R;
+      if (!inside) continue;
+      if (across) {
+        const mouth = dir > 0 ? r.right : r.left;
+        const fromPitch = dir > 0 ? ox >= mouth : ox <= mouth;
+        const betweenPosts = y > r.top && y < r.bottom;
+        if (fromPitch && betweenPosts) return 'goal';
+        // hit the back of the net or a post: bounce off it
+        if (ox < r.left - R || ox > r.right + R) vx = -vx * BOUNCE; else vy = -vy * BOUNCE;
+      } else {
+        const mouth = dir > 0 ? r.bottom : r.top;
+        const fromPitch = dir > 0 ? oy >= mouth : oy <= mouth;
+        const betweenPosts = x > r.left && x < r.right;
+        if (fromPitch && betweenPosts) return 'goal';
+        if (oy < r.top - R || oy > r.bottom + R) vy = -vy * BOUNCE; else vx = -vx * BOUNCE;
+      }
+      x = ox; y = oy; // step back out of the frame
+      return 'bounce';
+    }
+    return null;
+  };
+
+  const step = (t) => {
+    const dt = Math.min(2.5, last ? (t - last) / 16.67 : 1);
+    last = t;
+    const ox = x, oy = y;
+    x += vx * dt; y += vy * dt;
+    spin += (vx * dt) / R;
+    const f = Math.pow(FRICTION, dt); vx *= f; vy *= f;
+    if (x < R) { x = R; vx = Math.abs(vx) * BOUNCE; }
+    if (x > innerWidth - R) { x = innerWidth - R; vx = -Math.abs(vx) * BOUNCE; }
+    if (y < R) { y = R; vy = Math.abs(vy) * BOUNCE; }
+    if (y > innerHeight - R) { y = innerHeight - R; vy = -Math.abs(vy) * BOUNCE; }
+    if (cooldown > 0) cooldown -= dt;
+    else if (throughGoals(ox, oy) === 'goal') {
+      cheer(); cooldown = 90; vx *= 0.2; vy *= 0.2;
+      setTimeout(home, 900);
+    }
+    draw();
+    if (Math.hypot(vx, vy) > 0.05) requestAnimationFrame(step);
+    else { running = false; last = 0; }
+  };
+  const go = () => { if (!running) { running = true; requestAnimationFrame(step); } };
+
+  const kick = (nx, ny, power) => {
+    if (!kicked) { kicked = true; if (hint) hint.classList.add('is-gone'); }
+    vx = Math.max(-MAX, Math.min(MAX, nx * power));
+    vy = Math.max(-MAX, Math.min(MAX, ny * power));
+    go();
+  };
+
+  // mouse: the cursor is the foot; kick strength follows how fast it moves
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const now = performance.now();
+    if (px !== null) {
+      const dtm = Math.max(1, now - pt) / 16.67;
+      pvx = (e.clientX - px) / dtm; pvy = (e.clientY - py) / dtm;
+    }
+    px = e.clientX; py = e.clientY; pt = now;
+    const dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
+    if (d < HIT && d > 0) {
+      const nx = dx / d, ny = dy / d;
+      x = px + nx * (HIT + 1); y = py + ny * (HIT + 1); // never let the foot sit inside the ball
+      const push = Math.max(0, pvx * nx + pvy * ny);
+      kick(nx + pvx * 0.02, ny + pvy * 0.02, 4 + push * 1.25);
+    }
+  }, { passive: true });
+
+  // touch: tap near the ball to flick it away from your finger
+  window.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    const dx = x - e.clientX, dy = y - e.clientY, d = Math.hypot(dx, dy);
+    if (d < Math.max(R * 3, 40) && d > 0) kick(dx / d, dy / d, 22);
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    x = Math.min(Math.max(x, R), innerWidth - R);
+    y = Math.min(Math.max(y, R), innerHeight - R);
+    draw();
+  });
+  home();
+  ball.hidden = false;
+}
+
 initClock();
 initWanderCards();
+initBall();
 initCursor();
 initHeroTyping();
 initAlbums();
