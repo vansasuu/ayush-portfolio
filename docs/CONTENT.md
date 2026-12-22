@@ -18,7 +18,7 @@ missing, leave a clearly-marked placeholder instead of making it up.
 MSc Advanced Computer Science student at the University of Sheffield. B.Tech in Computer and
 Communication Engineering. Builds LLM-powered, graph-backed backend systems, REST APIs and
 production deployments. Co-author of a published paper on unsupervised anomaly detection for
-multi-cloud Kubernetes security. Looking for graduate software / AI engineering roles in the UK.
+multi-cloud Kubernetes security. Looking for software / AI engineering internships in the UK: part-time now, full-time in vacations, or summer 2027.
 
 Short version for a hero line: *"Engineer by trade, footballer by instinct — I build systems
 that hold up under pressure."*
