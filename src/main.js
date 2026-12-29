@@ -508,16 +508,23 @@ function initBall() {
   let x, y, vx = 0, vy = 0, spin = 0, running = false, last = 0, cooldown = 0, kicked = false;
   let px = null, py = null, pvx = 0, pvy = 0, pt = 0;
 
-  // Wander has its own background: the pitch and ball leave while it sits in the middle of
-  // the screen, and come back (ball where it was, at rest) once you scroll on to Study.
+  // Wander has its own background: the pitch leaves while it sits in the middle of
+  // the screen, and comes back once you scroll on to Study.
   const root = doc.documentElement;
-  const off = () => root.classList.contains('pitch-off');
+  const off = () => root.classList.contains('ball-off');
   const wander = doc.getElementById('wander');
   if (wander && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => {
       root.classList.toggle('pitch-off', e.isIntersecting);
-      if (e.isIntersecting) { vx = 0; vy = 0; }
     }, { rootMargin: '-50% 0px -50% 0px' }).observe(wander);
+  }
+  // The ball only plays on the opening screen, so it never covers text further down.
+  const hero = doc.getElementById('hero');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      root.classList.toggle('ball-off', !e.isIntersecting);
+      if (!e.isIntersecting) { vx = 0; vy = 0; }
+    }, { rootMargin: '-50% 0px -50% 0px' }).observe(hero);
   }
 
   // home = the pitch's centre spot (falls back to the middle of the screen)

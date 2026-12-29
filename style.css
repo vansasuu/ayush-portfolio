@@ -14,8 +14,9 @@
   --acid:   #c9ff5a;
   --clay:   #b4633a;
   --line:   rgba(236, 230, 214, 0.14);
-  --body:   #c9c4b6;
-  --muted:  rgba(201, 196, 182, 0.72);
+  --body:   #e0dccf;
+  --muted:  #bfbbad;
+  --clay-text: #e2946a; /* clay, lightened so small text stays readable */
 
   /* type */
   --font-display: ui-serif, Georgia, "Times New Roman", serif;
@@ -40,7 +41,7 @@ body {
   background: var(--forest);
   color: var(--body);
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -68,8 +69,8 @@ a:hover { text-decoration: underline; }
   border: 1px solid var(--acid);
   border-radius: 6px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   transform: translateY(-220%);
   transition: transform 0.2s ease;
@@ -113,8 +114,8 @@ a:hover { text-decoration: underline; }
 .mono-line {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -129,8 +130,8 @@ a:hover { text-decoration: underline; }
 }
 .hero-links a {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--acid);
   text-decoration: none;
@@ -144,8 +145,8 @@ a:hover { text-decoration: underline; }
   bottom: var(--gutter);
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -155,8 +156,8 @@ a:hover { text-decoration: underline; }
   bottom: var(--gutter);
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   color: var(--muted);
 }
 
@@ -169,8 +170,8 @@ section {
 .scene-label {
   margin: 0 0 0.75rem;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -206,8 +207,8 @@ h3 {
 .tag {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -215,8 +216,8 @@ h3 {
 .sub {
   margin: 0 0 1.5rem;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -266,7 +267,7 @@ h3 {
   border-radius: 50%;
   background: var(--forest);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--acid);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -280,8 +281,8 @@ h3 {
 .pipe-result {
   margin: 1.25rem 0 0;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   color: var(--muted);
 }
 .pipe-metric {
@@ -319,10 +320,10 @@ h3 {
 .photo-slot figcaption {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: var(--clay-text);
 }
 
 .build-grid > * { min-width: 0; }
@@ -331,10 +332,10 @@ h3 {
 .more-work { margin-top: clamp(3rem, 6vw, 5rem); }
 .more-work h3 {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: var(--clay-text);
   margin-bottom: 0.75rem;
 }
 .work-list {
@@ -364,7 +365,7 @@ h3 {
 .work-list span {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   color: var(--muted);
   white-space: nowrap;
@@ -410,8 +411,8 @@ h3 {
 
 .report-num {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   color: var(--muted);
   transition: color 0.3s ease;
 }
@@ -443,8 +444,8 @@ h3 {
 }
 .report-links a {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--acid);
   text-decoration: none;
@@ -468,14 +469,13 @@ h3 {
 }
 .metric span {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
 .metric .metric-secondary {
   margin-top: 0.5rem;
-  letter-spacing: 0.06em;
 }
 
 /* hover / focus lift (Contract 7, motion 3) */
@@ -520,16 +520,16 @@ h3 {
 }
 .wander-num {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   color: var(--muted);
 }
 .wander-item .tag {
-  color: var(--clay);
+  color: var(--clay-text);
   border: 1px solid rgba(180, 99, 58, 0.4);
   border-radius: 999px;
   padding: 0.15rem 0.5rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.05em;
 }
 .wander-img {
   display: block;
@@ -546,8 +546,8 @@ h3 {
   top: 0.6rem;
   left: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--bone);
   background: rgba(7, 19, 12, 0.72);
@@ -569,17 +569,17 @@ h3 {
 .wander-line {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
 
 .sub-head {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: var(--clay-text);
   margin: 2.5rem 0 0.75rem;
 }
 
@@ -647,13 +647,13 @@ h3 {
 @media (hover: none) { .album-btn { opacity: 1; transform: none; } }
 .album-title {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   color: var(--bone);
 }
 .album-sub {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   color: var(--muted);
 }
@@ -661,7 +661,7 @@ h3 {
 .esports-line {
   margin: 0.75rem 0 0;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.04em;
   color: var(--muted);
   max-width: 62ch;
@@ -705,10 +705,10 @@ h3 {
   background: rgba(7, 19, 12, 0.82); backdrop-filter: blur(6px);
 }
 .map-card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; }
-.map-card-kind { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--clay); }
+.map-card-kind { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--clay-text); }
 .map-card-name { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; color: var(--bone); }
 .map-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: flex-end; margin: 0.75rem 0 0;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 .map-key span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.45rem; vertical-align: 0; }
 .k-been::before { background: var(--acid); }
 .k-next::before { border: 2px solid var(--clay); width: 6px !important; height: 6px !important; }
@@ -767,8 +767,8 @@ h3 {
 }
 .study-list span {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -797,8 +797,8 @@ h3 {
 }
 .stat span {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -833,8 +833,8 @@ h3 {
 #footer p {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -914,8 +914,8 @@ h3 {
 
 @keyframes motto-float {
   0%   { opacity: 0; transform: translateY(18px); }
-  12%  { opacity: 0.10; }
-  30%  { opacity: 0.10; transform: translateY(0); }
+  12%  { opacity: 0.06; }
+  30%  { opacity: 0.06; transform: translateY(0); }
   42%  { opacity: 0; transform: translateY(-18px); }
   100% { opacity: 0; transform: translateY(-18px); }
 }
@@ -960,8 +960,8 @@ h3 {
   color: var(--acid);
 }
 .season-total {
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   color: var(--muted);
 }
 
@@ -1060,8 +1060,8 @@ html.js [data-reveal]:not(.is-revealed) {
   align-items: center;
   padding: 0.7rem clamp(0.75rem, 2.5vw, 2.5rem);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
   pointer-events: none;
@@ -1118,8 +1118,8 @@ html.js [data-reveal]:not(.is-revealed) {
 }
 .cursor-coords {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   color: var(--acid);
   opacity: 0.7;
 }
@@ -1230,7 +1230,7 @@ html.js [data-reveal]:not(.is-revealed) {
 }
 .ball-label {
   position: absolute; left: 18px; top: -26px; white-space: nowrap;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase;
   color: var(--bone); background: rgba(7, 19, 12, 0.75); padding: 3px 7px; border-radius: 4px;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1244,9 +1244,31 @@ html.js [data-reveal]:not(.is-revealed) {
 
 
 
-/* Wander has its own photo backdrop: the pitch and ball step off while it fills the screen */
+/* Wander has its own photo backdrop: the pitch steps off while it fills the screen.
+   The ball stays on the opening screen only. */
 .pitch-lines, .ball, .ball-hint { transition: opacity 0.6s ease, visibility 0.6s; }
 .pitch-off .pitch-lines,
-.pitch-off .ball,
-.pitch-off .ball-hint,
-.pitch-off .goal-toast { opacity: 0 !important; visibility: hidden; }
+.ball-off .ball,
+.ball-off .ball-hint,
+.ball-off .goal-toast { opacity: 0 !important; visibility: hidden; }
+
+/* ---------- READABILITY ----------
+   A dark veil over the pitch behind every text section: the full pitch still
+   shows in the hero, and only as a faint hint behind text. */
+#build, #study, #compete, #next, #footer { background: rgba(7, 19, 12, 0.86); }
+
+/* descriptions read as sentences, not as spaced-out capitals */
+.tag, .sub, .metric span, .study-list span, .stat span, .work-list span, .album-sub, .album-title, .esports-line {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hero-links a, .report-links a { font-size: 16px; }
+#hero .mono-line { color: var(--bone); }
+.study-line { color: var(--bone); }
+.pipe-label, .work-list strong { font-size: 17px; }
+.cursor-coords { font-size: 10px; }
+@media (min-width: 700px) { .metric { max-width: 11rem; } }
+.statusbar { padding-bottom: 1.2rem; background: linear-gradient(180deg, rgba(7, 19, 12, 0.95) 55%, transparent); }

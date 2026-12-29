@@ -10,7 +10,7 @@ This site is a single scrolling page in five short chapters:
 |---|---|
 | **Build** | My work. Headline project: **SchemaAdvisor**, which turns plain-English requirements into a validated PostgreSQL schema through an 8-stage pipeline (GraphRAG retrieval, a constrained LLM, live validation). The pipeline lights up step by step as you scroll. |
 | **Wander** | Places that shaped me, from Latur to Sheffield, Tokyo to Barcelona. |
-| **Study** | MSc at Sheffield, undergraduate at Manipal University Jaipur, and a line I live by. |
+| **Study** | MSc at Sheffield, BTech in Computer and Communication Engineering at Manipal University Jaipur, and a line I live by. |
 | **Compete** | Football captain at Manipal (45+ players) and a top-3 finish in India at CS:GO. |
 | **Next** | What I'm looking for, plus contact links, CV, GitHub and LeetCode. |
 
