@@ -13,7 +13,7 @@ Fetched 2026-12-13. Public repos only. Use these exact links; do not invent othe
 - **Best project-card candidate.** Has a real live URL.
 
 ## Recc (Show-tracker) — web app
-- **Link:** https://github.com/vansasuu/Show-tracker
+- **Link:** https://show-tracker-mauve.vercel.app (live) · https://github.com/vansasuu/Show-tracker
 - TV-show tracker: search TMDB, add to watchlist, track season/episode progress, four lists
   (watching, watchlist, paused, watched), real episode counts from TMDB, progress saved in browser.
 - Stack: JavaScript, CSS, HTML.
