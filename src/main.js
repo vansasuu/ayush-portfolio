@@ -1,4 +1,4 @@
-// Ayush Wange — "Five Seasons" (v2) · motion layer.
+// Ayush Wange: "Five Seasons" (v2) · motion layer.
 // Scroll reveal, season ticker, pitch-line drift, set-piece stage lighting.
 // Vanilla ES module: no imports, no libraries, no globals, defensive
 // (missing nodes → no-op). Motion is gated behind prefers-reduced-motion.
