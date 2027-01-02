@@ -642,6 +642,24 @@ function initBall() {
   ball.hidden = false;
 }
 
+// The project films load and play only while they can be seen. With reduced motion the still picture stays.
+function initFilms() {
+  const films = doc.querySelectorAll('.play-screen video');
+  if (!films.length || !('IntersectionObserver' in window)) return;
+  const seen = new Set();
+  const update = (v) => {
+    if (seen.has(v) && !reduceMotionMatches()) v.play().catch(() => {});
+    else v.pause();
+  };
+  const observer = new IntersectionObserver((entries) => entries.forEach((e) => {
+    seen[e.isIntersecting ? 'add' : 'delete'](e.target);
+    update(e.target);
+  }), { threshold: 0.35 });
+  films.forEach((v) => observer.observe(v));
+  reduceMotion?.addEventListener?.('change', () => films.forEach(update));
+}
+
+initFilms();
 initClock();
 initWanderCards();
 initBall();

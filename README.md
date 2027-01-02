@@ -8,7 +8,7 @@ This site is a single scrolling page in five short chapters:
 
 | Chapter | What's there |
 |---|---|
-| **Build** | My work. Headline project: **SchemaAdvisor**, which turns plain-English requirements into a validated PostgreSQL schema through an 8-stage pipeline (GraphRAG retrieval, a constrained LLM, live validation). The pipeline lights up step by step as you scroll. |
+| **Build** | My work. Headline project: **SchemaAdvisor**, which turns plain-English requirements into a validated PostgreSQL schema through an 8-stage pipeline (GraphRAG retrieval, a constrained LLM, live validation). The pipeline lights up step by step as you scroll. Below it, short films of three live sites: **GearSync**, **Recc** and **Top Shelf**. |
 | **Wander** | Places that shaped me, from Latur to Sheffield, Tokyo to Barcelona. |
 | **Study** | MSc at Sheffield, BTech in Computer and Communication Engineering at Manipal University Jaipur, and a line I live by. |
 | **Compete** | Football captain at Manipal (45+ players) and a top-3 finish in India at CS:GO. |
@@ -34,6 +34,7 @@ python3 -m http.server 8080   # then open http://localhost:8080
 | `style.css` | layout, palette, motion |
 | `src/main.js` | scroll reveals, chapter counter, pipeline lighting, the kickable football |
 | `src/*.jpg, *.png` | photos |
+| `src/*.mp4, *.webp` | films of the live projects, and their first frames |
 | `docs/` | design notes |
 
 ## Contact

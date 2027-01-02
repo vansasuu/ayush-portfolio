@@ -18,6 +18,11 @@ Fetched 2026-12-13. Public repos only. Use these exact links; do not invent othe
   (watching, watchlist, paused, watched), real episode counts from TMDB, progress saved in browser.
 - Stack: JavaScript, CSS, HTML.
 
+## Top Shelf — web app
+- **Link:** https://vansasuu.github.io/top-shelf/ (live) · https://github.com/vansasuu/top-shelf
+- Reading tracker for novels, manga, comics and articles: 3D shelves, progress, imports, works offline.
+- Stack: JavaScript, CSS, HTML. Books from Open Library, manga from AniList.
+
 ## UK-Job-Tracker — local tool
 - **Link:** https://github.com/vansasuu/UK-Job-Tracker
 - Private, local UK graduate job search + application dashboard; Python standard library only.
